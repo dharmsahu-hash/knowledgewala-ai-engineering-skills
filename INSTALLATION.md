@@ -32,6 +32,10 @@ Build packages first: `kw-skills package` (all platforms) or `--platform <name>`
 
 Quick check after install: ask the assistant "Which skills do you have for requirement analysis?" and confirm it names `requirement-analysis`. Report failures as issues; this is how compatibility moves from structural to live-tested.
 
+## Optional: reviewed third-party skills
+
+`python third-party/install.py install` installs the UI/UX, accessibility and ImageKit skills the owner uses (pinned commits, hash-checked, never overwrites without `--force`). Details and what it does not prove: [docs/THIRD_PARTY_SKILLS.md](docs/THIRD_PARTY_SKILLS.md).
+
 ## 3. Orchestrator prerequisites
 The orchestrator's gate tool needs Python 3.10+ on the machine where the assistant runs commands. Without Python, the skill still works but gate enforcement falls back to instructions only; say so in the closing report.
 

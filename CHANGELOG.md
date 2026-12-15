@@ -2,6 +2,13 @@
 
 All notable changes. Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- `third-party/`: pinned, hash-checked installer for the reviewed UI/UX, accessibility (AccessLint) and ImageKit skills (17 skills from 5 upstream repositories; none of their code is stored here). See docs/THIRD_PARTY_SKILLS.md.
+- Tests for the manifest rules and a hermetic install (local git repository), including the abort-on-hash-mismatch path.
+- Verified: a clean install from GitHub at the pinned commits reproduced all 17 recorded hashes (2026-12-15).
+
 ## [1.0.0-rc.3]
 
 ### Added

@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "reviewed": "2026-12-15",
+  "reviewed_by": "owner-approved install, files read before install (see docs/THIRD_PARTY_SKILLS.md)",
+  "sources": [
+    {
+      "id": "anthropics-skills",
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0",
+      "note": "frontend-design; LICENSE.txt is kept inside the skill"
+    },
+    {
+      "id": "vercel-agent-skills",
+      "repo": "vercel-labs/agent-skills",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "license": "MIT",
+      "note": "web-design-guidelines (rules are bundled, pinned by hash, no network at run time)"
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "commit": "8b1c52645dde6310ec1e2635b26ee59cd54a28c1",
+      "license": "MIT",
+      "note": "local CSV data plus read-only python search; its unit tests are not installed"
+    },
+    {
+      "id": "accesslint",
+      "repo": "accesslint/claude-marketplace",
+      "commit": "4d9c575776631300a8304c8f64ab2ba449621a8b",
+      "license": "MIT",
+      "note": "skills run npx; the manifest pins @accesslint/chrome 0.2.0 and @accesslint/cli 0.13.0; its MCP server is NOT installed"
+    },
+    {
+      "id": "imagekit",
+      "repo": "imagekit-developer/skills",
+      "commit": "82af4597aa4be2fd37f86f3ca282830dfba30efc",
+      "license": "MIT",
+      "note": "markdown only; guides use of ImageKit hosted MCP servers, none are connected by this installer"
+    }
+  ],
+  "skills": [
+    {
+      "name": "frontend-design",
+      "source": "anthropics-skills",
+      "path": "skills/frontend-design",
+      "sha256": "89a6e59de80320a32e8b4c597a329ef3c503f624a2e68874bb0475dfb66dbf4b"
+    },
+    {
+      "name": "web-design-guidelines",
+      "source": "vercel-agent-skills",
+      "path": "skills/web-design-guidelines",
+      "sha256": "6377a03964976ce4728e73dc7ccc0d54bb8366473d05e88cee402c7529c10c7d"
+    },
+    {
+      "name": "ui-ux-pro-max",
+      "source": "ui-ux-pro-max",
+      "path": ".claude/skills/ui-ux-pro-max",
+      "exclude": [
+        "scripts/tests"
+      ],
+      "sha256": "e4767af1c90909a5d4093903d82c293706e1eefa4911ca6d503b6d24fc79c3b5"
+    },
+    {
+      "name": "accessibility-audit",
+      "source": "accesslint",
+      "path": "plugins/accesslint/skills/accessibility-audit",
+      "replace": [
+        [
+          "@accesslint/chrome@latest",
+          "@accesslint/chrome@0.2.0"
+        ],
+        [
+          "@accesslint/cli@latest",
+          "@accesslint/cli@0.13.0"
+        ],
+        [
+          "npx @accesslint/chrome ensure",
+          "npx @accesslint/chrome@0.2.0 ensure"
+        ],
+        [
+          "npx @accesslint/cli init",
+          "npx @accesslint/cli@0.13.0 init"
+        ]
+      ],
+      "sha256": "87055b924d271654c5edaa741b68eb1b9d558b19ebe5604e08433a46846d6444"
+    },
+    {
+      "name": "accessibility-diff",
+      "source": "accesslint",
+      "path": "plugins/accesslint/skills/accessibility-diff",
+      "replace": [
+        [
+          "@accesslint/chrome@latest",
+          "@accesslint/chrome@0.2.0"
+        ],
+        [
+          "@accesslint/cli@latest",
+          "@accesslint/cli@0.13.0"
+        ],
+        [
+          "npx @accesslint/chrome ensure",
+          "npx @accesslint/chrome@0.2.0 ensure"
+        ],
+        [
+          "npx @accesslint/cli init",
+          "npx @accesslint/cli@0.13.0 init"
+        ]
+      ],
+      "sha256": "b0eb62b57dbb77bff6b2e858ffb0bd536664a0677d606a31c3959d9599d307d1"
+    },
+    {
+      "name": "accessibility-fix",
+      "source": "accesslint",
+      "path": "plugins/accesslint/skills/accessibility-fix",
+      "replace": [
+        [
+          "@accesslint/chrome@latest",
+          "@accesslint/chrome@0.2.0"
+        ],
+        [
+          "@accesslint/cli@latest",
+          "@accesslint/cli@0.13.0"
+        ],
+        [
+          "npx @accesslint/chrome ensure",
+          "npx @accesslint/chrome@0.2.0 ensure"
+        ],
+        [
+          "npx @accesslint/cli init",
+          "npx @accesslint/cli@0.13.0 init"
+        ]
+      ],
+      "sha256": "aba084435b85cff0a81c4beb0e7913cc5184536cd099a41b94baa51aebf7658e"
+    },
+    {
+      "name": "accessibility-inspect",
+      "source": "accesslint",
+      "path": "plugins/accesslint/skills/accessibility-inspect",
+      "replace": [
+        [
+          "@accesslint/chrome@latest",
+          "@accesslint/chrome@0.2.0"
+        ],
+        [
+          "@accesslint/cli@latest",
+          "@accesslint/cli@0.13.0"
+        ],
+        [
+          "npx @accesslint/chrome ensure",
+          "npx @accesslint/chrome@0.2.0 ensure"
+        ],
+        [
+          "npx @accesslint/cli init",
+          "npx @accesslint/cli@0.13.0 init"
+        ]
+      ],
+      "sha256": "5cdeb1687f307fdb8236361cc1449a3704dc1b3c4cd61e915c2fc961fbcf47bf"
+    },
+    {
+      "name": "accessibility-scan",
+      "source": "accesslint",
+      "path": "plugins/accesslint/skills/accessibility-scan",
+      "replace": [
+        [
+          "@accesslint/chrome@latest",
+          "@accesslint/chrome@0.2.0"
+        ],
+        [
+          "@accesslint/cli@latest",
+          "@accesslint/cli@0.13.0"
+        ],
+        [
+          "npx @accesslint/chrome ensure",
+          "npx @accesslint/chrome@0.2.0 ensure"
+        ],
+        [
+          "npx @accesslint/cli init",
+          "npx @accesslint/cli@0.13.0 init"
+        ]
+      ],
+      "sha256": "907921b7ecab61f4d5dc116e604757ea39b87b9750da12f236346977579dd816"
+    },
+    {
+      "name": "shared",
+      "source": "accesslint",
+      "path": "plugins/accesslint/skills/shared",
+      "replace": [
+        [
+          "@accesslint/chrome@latest",
+          "@accesslint/chrome@0.2.0"
+        ],
+        [
+          "@accesslint/cli@latest",
+          "@accesslint/cli@0.13.0"
+        ],
+        [
+          "npx @accesslint/chrome ensure",
+          "npx @accesslint/chrome@0.2.0 ensure"
+        ],
+        [
+          "npx @accesslint/cli init",
+          "npx @accesslint/cli@0.13.0 init"
+        ]
+      ],
+      "sha256": "0ba7bb4cbad72ff2109be2d3c7544807dfbf10ebdbda5ae3b29c9001cf1b2e81"
+    },
+    {
+      "name": "ai-tasks",
+      "source": "imagekit",
+      "path": "skills/ai-tasks",
+      "sha256": "5a13ff757d8a463385e2cb4e929408e4d897f5b53237cf6b329fbc8bef140a7d"
+    },
+    {
+      "name": "asset-access-control",
+      "source": "imagekit",
+      "path": "skills/asset-access-control",
+      "sha256": "4bf306fc4ea5eb7f350e1ddd7b99993841752507701f601276a957396a5b6079"
+    },
+    {
+      "name": "imagekit-integrations",
+      "source": "imagekit",
+      "path": "skills/imagekit-integrations",
+      "sha256": "f71068135ef9270962dbebb0e394f9bbf2d2c82cc6fe069116d06b6f4959763e"
+    },
+    {
+      "name": "mcp-preflight",
+      "source": "imagekit",
+      "path": "skills/mcp-preflight",
+      "sha256": "d304f65bbee2a061477b4232c9a250b1dafbfd60d2151cf29c2a3b64e31e3aa6"
+    },
+    {
+      "name": "search-assets",
+      "source": "imagekit",
+      "path": "skills/search-assets",
+      "sha256": "b5e1eda281e50eb4aefd6125cddc5c9ee972bc4a443eaa9b3947f582597d01e9"
+    },
+    {
+      "name": "search-docs",
+      "source": "imagekit",
+      "path": "skills/search-docs",
+      "sha256": "d358307a32f5e27566356b7f3922fcd5711d2970076fa7a9c6cf9117daae7c59"
+    },
+    {
+      "name": "transformation-builder",
+      "source": "imagekit",
+      "path": "skills/transformation-builder",
+      "sha256": "1feb02335f21e1e0750cbf60ccfbf0b36702e8371a655453b6a38407b5384591"
+    },
+    {
+      "name": "upload-files",
+      "source": "imagekit",
+      "path": "skills/upload-files",
+      "sha256": "06204b702ba3a6f59c5bfc44c16b86b7e755579dfcc7473bd4f53ab56b304e5a"
+    }
+  ]
+}
